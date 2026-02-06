@@ -1,16 +1,14 @@
-// PoxLib.hpp
+// NEXA-VYRONLib.hpp
 #pragma once
 #include <string>
 #include <vector>
 #include <cstdint>
-#include "PoxEngine.hpp"
+#include "NEXA-VYRONEngine.hpp"
 
-namespace poxlib {
+namespace NEXA_VYRONlib {
 
-// Utility: CRC16 for POX records
 uint16_t crc16(const uint8_t* data, size_t len);
 
-// Utility: Seeded random number generator
 class SeedRNG {
 public:
     SeedRNG(uint64_t seed) : state(seed) {}
@@ -22,8 +20,7 @@ private:
     uint64_t state;
 };
 
-// Utility: Table-driven loader (stub)
 template<typename T>
 void LoadTable(const std::string& path, std::vector<T>& out);
 
-} // namespace poxlib
+} // namespace NEXA_VYRONlib

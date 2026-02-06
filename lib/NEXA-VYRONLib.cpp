@@ -1,8 +1,8 @@
-// PoxLib.cpp
-#include "PoxLib.hpp"
+// NEXA-VYRONLib.cpp
+#include "NEXA-VYRONLib.hpp"
 #include <fstream>
 
-namespace poxlib {
+namespace NEXA_VYRONlib {
 
 uint16_t crc16(const uint8_t* data, size_t len) {
     uint16_t crc = 0xFFFF;
@@ -16,13 +16,9 @@ uint16_t crc16(const uint8_t* data, size_t len) {
     return crc;
 }
 
-// Table loader stub
 template<typename T>
 void LoadTable(const std::string& path, std::vector<T>& out) {
     // Implement as needed (CSV, JSON, binary, etc.)
 }
 
-// Explicit template instantiations if needed
-// template void LoadTable<YourType>(const std::string&, std::vector<YourType>&);
-
-} // namespace poxlib
+} // namespace NEXA_VYRONlib

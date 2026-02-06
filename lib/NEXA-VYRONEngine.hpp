@@ -1,4 +1,4 @@
-// PoxEngine.hpp
+// NEXA-VYRONEngine.hpp
 #pragma once
 #include <string>
 #include <memory>
@@ -6,7 +6,7 @@
 #include "../api/cpu/JobSystem.hpp"
 #include "../api/gui/AppUserInterface.hpp"
 
-namespace pox {
+namespace NEXA_VYRON {
 
 class EngineConfig {
 public:
@@ -16,10 +16,10 @@ public:
     // ...add more as needed
 };
 
-class PoxEngine {
+class NEXA_VYRONEngine {
 public:
-    PoxEngine(const EngineConfig& cfg);
-    ~PoxEngine();
+    NEXA_VYRONEngine(const EngineConfig& cfg);
+    ~NEXA_VYRONEngine();
     void Init();
     void Run();
     void Shutdown();
@@ -34,4 +34,4 @@ private:
     bool running_ = false;
 };
 
-} // namespace pox
+} // namespace NEXA_VYRON
