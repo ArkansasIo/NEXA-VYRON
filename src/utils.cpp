@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 // src/utils.cpp
 #include "../api/utils.hpp"
 #include <algorithm>

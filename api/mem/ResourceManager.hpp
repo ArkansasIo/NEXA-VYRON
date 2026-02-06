@@ -4,13 +4,15 @@
 #include <unordered_map>
 #include <atomic>
 #include <mutex>
+#include <string>
 
 namespace mem {
 
 template<class T, uint16_t Capacity>
 class ResourceManager {
 public:
-  Handle32 load(const std::string& key, auto&&... args) {
+  template<typename... Args>
+  Handle32 load(const std::string& key, Args&&... args) {
     std::lock_guard<std::mutex> lk(m_);
     auto it = keyToHandle_.find(key);
     if (it != keyToHandle_.end()) {

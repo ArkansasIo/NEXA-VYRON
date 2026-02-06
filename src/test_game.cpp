@@ -1,12 +1,13 @@
+// Developer: Stephen Deline Jr
 // src/test_game.cpp
 #include "../api/MainMenu.hpp"
 #include <cassert>
 #include <iostream>
 
-void test_main_menu() {
+static void test_main_menu() {
     MainMenu menu;
     // Test construction and option count
-    assert(menu.options.size() == 5);
+    assert(menu.getOptions().size() == 5);
     std::cout << "MainMenu test passed." << std::endl;
 }
 

@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 #include "../../api/data/graphic_table.hpp"
 
 namespace DataTables {

@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 // src/World.cpp
 #include "../api/World.hpp"
 #include <iostream>

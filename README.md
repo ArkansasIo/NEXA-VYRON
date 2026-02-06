@@ -1,50 +1,142 @@
-# Pox Game Logic
+# Developer: Stephen Deline Jr
+# Game System Flags Reference
 
-This project implements the core logic and systems for a Pox-inspired digital toy/game, including:
+Below are recommended flag bitfields for all major parts of the game. Use these to standardize status, behavior, and state across systems.
 
-- Creature anatomy, stats, and attributes (including Elden Ring-style attributes)
-- Equipment, inventory, and item management
-- Procedural world generation with seeds, biomes, and zones (Earth, IP, GPS)
-- Packet encoding/decoding for save-data or asset headers
-- RPG mechanics: attacks, defense, sabotage, spy, raids, and more
-- Modular architecture for easy extension
+## Creature/Entity Flags
+- 0x01 = Alive
+- 0x02 = Player-controlled
+- 0x04 = Enemy
+- 0x08 = Boss
+- 0x10 = Infected
+- 0x20 = Mutated
+- 0x40 = Shielded
+- 0x80 = Stunned
 
-## Project Structure
-- `pox/` — Main game logic modules
-- `tests/` — Unit tests
-- `main.py` — Game entry point (console demo)
-- `main_menu.py` — Main menu interface (console)
+## Item Flags
+- 0x01 = Consumable
+- 0x02 = Equipment
+- 0x04 = Key item
+- 0x08 = Quest item
+- 0x10 = Stackable
+- 0x20 = Unique
 
-## How to Run
-1. Ensure Python 3.8+ is installed
-2. (Optional) Create and activate a virtual environment
-3. Run the main menu:
+## Map/Tile Flags
+- 0x01 = Walkable
+- 0x02 = Hazardous
+- 0x04 = Door
+- 0x08 = Teleport
+- 0x10 = Secret
+- 0x20 = Occupied
+
+## UI/Editor Flags
+- 0x01 = Editable
+- 0x02 = Selected
+- 0x04 = Highlighted
+- 0x08 = Locked
+
+## Save/Record Flags
+- 0x01 = Valid
+- 0x02 = Corrupted
+- 0x04 = Autosave
+- 0x08 = Backup
+
+## Mutation Flags
+- 0x01 = Basic
+- 0x02 = Advanced
+- 0x04 = Rare
+- 0x08 = Permanent
+- 0x10 = Temporary
+
+## AI/Behavior Flags
+- 0x01 = Aggressive
+- 0x02 = Defensive
+- 0x04 = Adaptive
+- 0x08 = Supportive
+- 0x10 = Chaotic
+
+# POX 8-bit Sprite Format (for Retro Engine)
+
+### Sprite Tile (8×8, 2bpp, 16 bytes)
+- Each row: 2 bytes (lo, hi), MSB-first.
+- For each pixel (x = 0..7):
+   - bit = 7 - x
+   - color = ((hi >> bit) & 1) << 1 | ((lo >> bit) & 1)
+- Palette: 0=transparent, 1=light, 2=mid, 3=dark.
+
+### SpriteRecord20 C struct (20 bytes)
+```c
+#pragma pack(push,1)
+typedef struct {
+   uint8_t id;
+   uint8_t w;      // 8
+   uint8_t h;      // 8
+   uint8_t flags;  // bitfield
+   uint8_t tile[16]; // 2bpp planar (2 bytes per row)
+} SpriteRecord20;
+#pragma pack(pop)
+```
+- Flags:
+   - 0x01 = solid
+   - 0x02 = enemy
+   - 0x04 = animated
+   - 0x08 = item/pickup
+   - 0x10 = hazardous
+
+### Example SpriteRecords (hex, 20 bytes each)
+- Microbe (enemy+animated):  
+   01 08 08 06  38 00 5A 3C BD 7E 7E FF 7E FF BD 7E 5A 3C 38 00
+- Skull (enemy):  
+   02 08 08 02  00 00 3C 00 42 3C 5A 3C 42 3C 3C 00 24 00 00 00
+- Syringe (item):  
+   03 08 08 08  10 10 18 18 1C 1C FF FF 7E 7E 3C 3C 18 18 10 10
+- Shield (item):  
+   04 08 08 08  3C 00 42 3C BD 7E BD 7E BD 7E 42 3C 20 1C 18 00
+
+### Decoding for Rendering
+- For row y:
+   lo = tile[y*2 + 0]
+   hi = tile[y*2 + 1]
+- For pixel x (0..7):
+   bit = 7 - x
+   color = ((hi >> bit) & 1) << 1 | ((lo >> bit) & 1)
+
+# NEXA-VYRON
+
+NEXA-VYRON is an evolution-based game system featuring:
+- Core loop: hatch, maintain, expose, mutate, evolve, survive/collapse
+- Permanent evolution and mutation
+- Multiple game modes (Classic, Evolution, Battle, Sandbox)
+- Visual evolution charts (8-bit and 64-bit rendering)
+- Real-time stats, infection, and mutation systems
+
+## Requirements
+- C++17
+- CMake >= 3.10
+- Ninja (recommended)
+- ImGui (for GUI)
+
+## Building
+1. Generate build files with Ninja:
    ```sh
-   python main_menu.py
+   cmake -G Ninja -B build
    ```
-4. Run the game logic demo:
+2. Build the project:
    ```sh
-   python main.py
+   cmake --build build
    ```
-5. Run all tests:
-   ```sh
-   python -m unittest discover tests
-   ```
+3. Run the executable from the build directory.
 
-## Extending the Project
-- Add new modules to `pox/` for additional features
-- See each module's docstring for usage and extension points
+## Features
+- Dual-mode evolution chart (8-bit retro and 64-bit modern)
+- Modular core logic for stats, mutation, and evolution
+- Extensible for new game systems (combat, AI, etc.)
+
+## Next Steps
+- Integrate art assets for creatures and stages
+- Expand mutation and evolution logic
+- Add more game systems as needed
 
 ## Documentation
-- See `GDD.md` for the full Game Design Document (architecture, philosophy, and systems)
-- See `uml.puml` for the UML diagram (can be rendered with PlantUML)
-
-## Architecture Summary
-- Table-driven, deterministic, and defensive design
-- All gameplay data is stored as indexes, flags, and checksums
-- Creature, part, and asset data resolved at runtime from lookup tables
-- Modular, extensible, and robust—mirroring classic embedded game design
-
----
-
-This README is up to date as of February 6, 2026.
+- See source code for detailed comments and modular structure.
+- For workspace-specific instructions, see `.github/copilot-instructions.md`.

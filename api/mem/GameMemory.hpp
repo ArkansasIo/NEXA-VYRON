@@ -1,5 +1,6 @@
 // api/mem/GameMemory.hpp
 #pragma once
+#include "Arena.hpp"
 #include "../../MemoryArena.hpp"
 #include "../../FrameAllocator.hpp"
 

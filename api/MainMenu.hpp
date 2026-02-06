@@ -13,6 +13,7 @@ public:
     };
     MainMenu();
     void display();
+    const std::vector<Option>& getOptions() const { return options; }
 private:
     std::vector<Option> options;
     void startGame();

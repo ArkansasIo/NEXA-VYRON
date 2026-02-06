@@ -2,7 +2,7 @@
 // SDL2+ImGui POX-style handheld/game UI skeleton
 #include "AppUserInterface.hpp"
 #include "GalaxyMapUI.hpp"
-#include <imgui.h>
+// #include <imgui.h>
 #include <vector>
 #include <string>
 
@@ -26,6 +26,7 @@ static const char* ModeName(AppUIMode mode) {
 }
 
 void AppUserInterfaceFrame(AppUIState& state) {
+#ifdef USE_IMGUI
     ImGui::Begin("POX Game Handheld UI");
     ImGui::Text("Mode: %s", ModeName(state.mode));
     if (ImGui::Button("Main Menu")) state.mode = AppUIMode::MainMenu;
@@ -92,6 +93,7 @@ void AppUserInterfaceFrame(AppUIState& state) {
             break;
     }
     ImGui::End();
+#endif // USE_IMGUI
 }
 
 } // namespace gui

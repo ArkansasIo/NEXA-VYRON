@@ -1,0 +1,19 @@
+@startuml
+!define RECTANGLE class
+RECTANGLE Main
+RECTANGLE Game
+RECTANGLE World
+RECTANGLE Creature
+RECTANGLE LCD
+RECTANGLE LinkEndpoint
+RECTANGLE ButtonState
+RECTANGLE SaveData
+
+Main --> Game
+Game --> World
+Game --> LCD
+Game --> LinkEndpoint
+World --> Creature
+Game --> SaveData
+ButtonState --> Game
+@enduml

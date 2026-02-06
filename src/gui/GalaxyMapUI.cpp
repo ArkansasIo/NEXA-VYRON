@@ -4,12 +4,15 @@
 #include "../data/galaxy_table.hpp"
 #include "../data/sector_table.hpp"
 #include "../data/system_table.hpp"
-#include <imgui.h>
-#include <SDL.h>
+// #include <SDL.h> // Commented out to allow build without SDL.h
 #include <vector>
 #include <cstdint>
 #include <cmath>
 #include <algorithm>
+
+#ifdef USE_IMGUI
+#include <imgui.h>
+#endif
 
 // --- Deterministic hash/seed utilities ---
 static uint64_t Hash64(uint64_t id) {
@@ -53,6 +56,10 @@ struct MapState {
     std::vector<Selection> history;
 };
 
+// Minimal stubs for missing types
+struct SDL_Event {};
+inline int SDL_PollEvent(SDL_Event*) { return 0; }
+
 // --- UI logic skeleton ---
 namespace gui {
 
@@ -61,7 +68,8 @@ void UpdateCamera(Camera& cam, const SDL_Event& event, float dt) {
     // ...implement as needed...
 }
 
-void DrawGalaxyMap(MapState& state) {
+#ifdef USE_IMGUI
+static void DrawGalaxyMap(MapState& state) {
     // 1. Poll input events (SDL/ImGui)
     SDL_Event event;
     while (SDL_PollEvent(&event)) {
@@ -112,5 +120,14 @@ void GalaxyMapUIFrame(MapState& state) {
     DrawGalaxyMap(state);
     RenderPanels(state);
 }
+#else
+static void DrawGalaxyMap(MapState&) {}
+void RenderPanels(const MapState&) {}
+void GalaxyMapUIFrame(MapState&) {}
+#endif
 
 } // namespace gui
+
+#ifdef USE_SDL
+// SDL-dependent code here
+#endif

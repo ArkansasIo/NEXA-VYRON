@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 #include "../../api/data/equipment_table.hpp"
 
 namespace DataTables {

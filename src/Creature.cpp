@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 // src/Creature.cpp
 #include "../api/Creature.hpp"
 #include <sstream>

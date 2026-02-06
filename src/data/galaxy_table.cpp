@@ -1,3 +1,4 @@
+// Developer: Stephen Deline Jr
 // src/data/galaxy_table.cpp
 #include "../../api/data/galaxy_table.hpp"
 

@@ -1,6 +1,7 @@
+// Developer: Stephen Deline Jr
 // src/game/TitleScreen.cpp
 #include "../../api/game/TitleScreen.hpp"
-#include <imgui.h>
+// #include <imgui.h> // Commented out to allow build without imgui.h
 
 namespace game {
 
@@ -12,6 +13,7 @@ void TitleScreen::setOnSettings(std::function<void()> cb) { onSettings_ = std::m
 void TitleScreen::setOnExit(std::function<void()> cb) { onExit_ = std::move(cb); }
 
 void TitleScreen::render() {
+#ifdef USE_IMGUI
     ImGui::Begin("Pox Game - Title");
     const char* options[] = { "New Game", "Continue", "Settings", "Exit" };
     for (int i = 0; i < 4; ++i) {
@@ -26,6 +28,7 @@ void TitleScreen::render() {
         }
     }
     ImGui::End();
+#endif
 }
 
 } // namespace game

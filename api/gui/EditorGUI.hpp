@@ -17,7 +17,15 @@ public:
     void loadRecord(const BinaryRecord& rec);
     void saveRecord(BinaryRecord& rec) const;
     void setTableNames(const std::vector<std::string>& partNames, const std::vector<std::string>& wadNames);
-    // ...add more as needed
+
+    // New: CRC and validation
+    uint8_t computeCRC() const;
+    bool validateRecord() const;
+    void setField(size_t index, uint8_t value);
+    uint8_t getField(size_t index) const;
+    bool isDirty() const;
+    void markClean();
+
 private:
     BinaryRecord currentRecord_;
     std::vector<std::string> partNames_;
