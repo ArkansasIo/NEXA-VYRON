@@ -1,0 +1,10 @@
+// api/Decoder.hpp
+#pragma once
+#include <array>
+#include <cstdint>
+#include <map>
+
+class Decoder {
+public:
+    std::map<std::string, uint8_t> decode(const std::array<uint8_t, 20>& data) const;
+};

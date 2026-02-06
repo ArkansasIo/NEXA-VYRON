@@ -1,0 +1,15 @@
+@startuml
+!theme spacelab
+package "Pox Engine" {
+  [GameState] --> [Arena]
+  [GameState] --> [FrameAllocator]
+  [GameState] --> [EntityPool]
+  [GameState] --> [ResourceManager]
+  [GameState] --> [JobSystem]
+  [EditorGUI] --> [GameState]
+  [EditorGUI] --> [MoveController]
+  [EditorGUI] --> [Tables]
+  [GalaxyMap] --> [GameState]
+  [GalaxyMap] --> [Tables]
+}
+@enduml

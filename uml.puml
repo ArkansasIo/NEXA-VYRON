@@ -1,0 +1,31 @@
+@startuml
+' Pox Game System UML Diagram
+
+package "Pox Game" {
+  class MainMenu
+  class PoxGameGUI
+  class PoxPacket
+  class RecodedPoxPacket
+  class Creature
+  class PartTable
+  class WADTable
+  class StatRoller
+  class SeedSystem
+  class Biome
+  class World
+  class Zone
+  class AIStateMachine
+}
+
+MainMenu --> PoxGameGUI
+PoxGameGUI --> Creature
+Creature --> PoxPacket
+Creature --> PartTable
+Creature --> WADTable
+Creature --> StatRoller
+Creature --> AIStateMachine
+World --> Zone
+World --> Biome
+SeedSystem --> World
+
+@enduml

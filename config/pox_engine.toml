@@ -1,0 +1,26 @@
+# POX Engine Main Config
+[engine]
+version = "1.0"
+content_path = "../api/data/"
+wad_path = "../assets/wad/"
+
+[graphics]
+resolution = "1280x720"
+fullscreen = false
+vsync = true
+
+[audio]
+volume_master = 0.8
+volume_music = 0.6
+volume_sfx = 0.7
+
+default_language = "en-US"
+
+[network]
+server_host = "127.0.0.1"
+server_port = 7777
+
+[gameplay]
+auto_save = true
+max_party_size = 4
+max_raid_size = 12

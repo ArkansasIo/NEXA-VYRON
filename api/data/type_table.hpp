@@ -1,0 +1,14 @@
+#pragma once
+#include <string>
+#include <map>
+#include <cstdint>
+
+struct TypeDef {
+    std::string name;
+    uint64_t id;
+    std::string description;
+};
+
+namespace DataTables {
+    extern const std::map<uint64_t, TypeDef> TYPE_TABLE;
+}
