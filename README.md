@@ -1,3 +1,134 @@
+# Game Structure & UML Diagram
+
+```mermaid
+classDiagram
+  class Part {
+    +string name
+    +string sprite
+    +string anim
+    +int attack
+    +int defense
+    +int[4] hitbox
+  }
+  class CreatureClass {
+    +string name
+    +int base_hp
+    +int base_attack
+    +int base_defense
+  }
+  class StoryEvent {
+    +string description
+    +string mission
+    +vector<string> npcs
+    +vector<string> outcomes
+  }
+  class StoryChapter {
+    +string title
+    +vector<StoryEvent> events
+  }
+  class StoryAct {
+    +string title
+    +vector<StoryChapter> chapters
+  }
+  class StoryMode {
+    +vector<StoryAct> acts
+    +int currentAct
+    +int currentChapter
+    +int currentEvent
+  }
+  StoryChapter --> StoryEvent
+  StoryAct --> StoryChapter
+  StoryMode --> StoryAct
+
+  %% Fundamental types
+  class i8
+  class u8
+  class i16
+  class u16
+  class i32
+  class u32
+  class i64
+  class u64
+  class f32
+  class f64
+  class String
+  class EntityID
+  class Tick
+  class TimeMS
+  class Hash
+
+  %% Enums
+  class State {
+    Idle
+    Running
+    Dead
+  }
+  class Direction {
+    North
+    South
+    East
+    West
+  }
+
+  %% Folders
+  package "api" {
+    Part
+    CreatureClass
+  }
+  package "core" {
+    i8
+    u8
+    i16
+    u16
+    i32
+    u32
+    i64
+    u64
+    f32
+    f64
+    String
+    EntityID
+    Tick
+    TimeMS
+    Hash
+    State
+    Direction
+  }
+  package "src" {
+    StoryEvent
+    StoryChapter
+    StoryAct
+    StoryMode
+  }
+```
+
+# Game Structure Diagram
+
+```mermaid
+graph TD
+  MainMenu[Main Menu]
+  GameWorld[Game World]
+  Creature[Creature]
+  Inventory[Inventory]
+  Equipment[Equipment]
+  Battle[Battle Arena]
+  Stats[Stats]
+  MainMenu --> GameWorld
+  GameWorld --> Creature
+  Creature --> Inventory
+  Creature --> Equipment
+  Creature --> Stats
+  GameWorld --> Battle
+  Battle --> Creature
+  Battle --> Equipment
+  Inventory --> Equipment
+  Equipment --> Stats
+  Stats --> Creature
+  GameWorld --> Inventory
+  GameWorld --> Equipment
+  GameWorld --> Stats
+```
+
 # Developer: Stephen Deline Jr
 # Game System Flags Reference
 
@@ -140,3 +271,113 @@ NEXA-VYRON is an evolution-based game system featuring:
 ## Documentation
 - See source code for detailed comments and modular structure.
 - For workspace-specific instructions, see `.github/copilot-instructions.md`.
+
+# Unreal Engine Blueprint Mapping
+
+## Example Blueprint Header: Creature
+
+```cpp
+#pragma once
+
+#include "CoreMinimal.h"
+#include "UObject/NoExportTypes.h"
+#include "Creature.generated.h"
+
+USTRUCT(BlueprintType)
+struct FPart
+{
+    GENERATED_BODY()
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FString Name;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FString Sprite;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FString Anim;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    int32 Attack;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    int32 Defense;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray<int32> Hitbox;
+};
+
+UCLASS(Blueprintable)
+class NEXAVYRON_API UCreature : public UObject
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FPart* Head;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FPart* Body;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    FPart* Tail;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray<int32> HP;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray<FString> IdGlyphs;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    TArray<FString> NameGlyphs;
+    UPROPERTY(EditAnywhere, BlueprintReadWrite)
+    bool bValid;
+};
+```
+
+## Folder/File Mapping for Unreal Modules/Blueprints
+- src/Creature.cpp → Creature Blueprint (UCreature)
+- src/story/StoryMode.hpp → StoryMode Blueprint (UStoryMode, FStoryEvent, FStoryChapter, FStoryAct)
+- api/Part.hpp → FPart struct
+- api/creature_class.hpp → FCreatureClass struct
+- src/ai/, src/game/, src/gui/, src/inventory/, src/world/ → Unreal modules (AI, Game, GUI, Inventory, World)
+
+# 8-Bit Pixel Render Example
+
+Below is an example of an 8-bit pixel creature render in ASCII art. For true pixel art, use PNG or BMP images created in a pixel editor (e.g., Aseprite, Piskel).
+
+```
+  ▓▓▓▓▓▓▓▓
+▓▓      ▓▓
+▓  ▓▓▓▓  ▓
+▓  ▓  ▓  ▓
+▓  ▓▓▓▓  ▓
+▓▓      ▓▓
+  ▓▓▓▓▓▓
+```
+
+You can use this as a placeholder or inspiration for your creature sprite. For integration:
+- Place pixel art assets in the assets/ or wad/ folder.
+- Reference them in your code (e.g., Creature, Part, etc.).
+
+If you want a specific creature or scene rendered, let me know!
+
+# 8-Bit Pox Creature Render
+
+Below is an example ASCII art for an 8-bit Pox creature. For true pixel art, use a pixel editor to create PNG/BMP sprites and place them in your assets/ or wad/ folder.
+
+```
+  ▓▓▓▓▓▓▓▓
+▓▓  ░░  ▓▓
+▓  ▓▓▓▓  ▓
+▓  ░░░░  ▓
+▓  ▓▓▓▓  ▓
+▓▓  ░░  ▓▓
+  ▓▓▓▓▓▓
+```
+
+This can be used as a placeholder for your Pox creature sprite. For custom pixel art, specify the creature’s features or upload a reference image.
+
+# LCD-Style 8-Bit Pox Render
+
+Below is an example of an 8-bit Pox creature rendered in a style similar to classic LCD screens (monochrome, blocky pixels):
+
+```
+ ████████
+██      ██
+█  ██  █ █
+█  ██  █ █
+█  ██  █ █
+██      ██
+ ████████
+```
+
+This can be used as a placeholder for an LCD-style sprite. For actual LCD graphics, use monochrome bitmaps and place them in your assets/ or wad/ folder. If you want a specific LCD sprite, describe the creature or provide a reference.
