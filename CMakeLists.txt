@@ -7,12 +7,15 @@ set(CMAKE_CXX_STANDARD 17)
 file(GLOB_RECURSE SRC_FILES
     "src/*.cpp"
     "lib/*.cpp"
+    "core/*.cpp"
 )
 
 # Header files (for IDEs)
 file(GLOB_RECURSE HEADER_FILES
     "src/*.hpp"
     "lib/*.hpp"
+    "api/*.hpp"
+    "core/*.hpp"
 )
 
 add_executable(NEXA_VYRON ${SRC_FILES} ${HEADER_FILES})
@@ -24,6 +27,8 @@ add_executable(NEXA_VYRON ${SRC_FILES} ${HEADER_FILES})
 include_directories(
     ${CMAKE_SOURCE_DIR}/src
     ${CMAKE_SOURCE_DIR}/lib
+    ${CMAKE_SOURCE_DIR}/api
+    ${CMAKE_SOURCE_DIR}/core
 )
 
 # Optionally, set output directory

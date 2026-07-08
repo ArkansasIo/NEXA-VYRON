@@ -1,0 +1,12 @@
+# Global game settings
+[engine]
+target_fps = 60
+fullscreen = false
+
+[player]
+starting_hp = 100
+default_name = "Subject-01"
+
+[assets]
+sprite_path = "assets/sprites/"
+data_path = "assets/data/"
