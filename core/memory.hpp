@@ -1,10 +1,12 @@
 #pragma once
 #include <memory>
 
-// Smart pointers
-using std::unique_ptr;
-using std::shared_ptr;
-using std::weak_ptr;
+// Smart pointers - wrapped to avoid global namespace pollution
+namespace core {
+    using std::unique_ptr;
+    using std::shared_ptr;
+    using std::weak_ptr;
+} // namespace core
 
 // RAII example
 class File {

@@ -3,20 +3,27 @@
 #include <iostream>
 #include <chrono>
 #include <thread>
+#include <memory>
+#include "../api/combat/CombatManager.hpp"
+#include "../api/raid/Bosses.hpp"
+#include "../api/ecs/Components.hpp"
 
 class GameLoop {
 public:
-    GameLoop() : running(false) {}
+    GameLoop() : running(false), combatManager_(nullptr), bossStats_{100, 10, 5, {}} {}
+
+    void setBoss(raid::Boss* boss) {
+        combatManager_ = std::make_unique<combat::CombatManager>(boss);
+    }
 
     void start() {
         running = true;
         std::cout << "Game loop started." << std::endl;
         
         while (running) {
-            update();
+            update(0.016f);
             render();
             
-            // Basic frame limiting (e.g., 60 FPS)
             std::this_thread::sleep_for(std::chrono::milliseconds(16));
         }
     }
@@ -28,9 +35,13 @@ public:
 
 private:
     bool running;
+    std::unique_ptr<combat::CombatManager> combatManager_;
+    ecs::StatsComponent bossStats_;
 
-    void update() {
-        // Logic updates go here
+    void update(float dt) {
+        if (combatManager_) {
+            combatManager_->Tick(bossStats_, dt);
+        }
     }
 
     void render() {

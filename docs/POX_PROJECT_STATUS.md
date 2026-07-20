@@ -13,7 +13,7 @@
 ## Needed / Missing
 
 ### Code/Features
-- [ ] Complete implementation of all RPG status effect enums (BuffType, DebuffType, PoisonType, etc.)
+- [x] Complete implementation of all RPG status effect enums (BuffType, DebuffType, PoisonType, etc.)
 - [ ] Integration of status effect logic with game engine or entity system
 - [ ] Networking or file I/O for packet transmission/storage
 - [ ] Advanced status effect stacking, resistance, and cleansing logic

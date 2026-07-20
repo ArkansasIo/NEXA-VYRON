@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "../api/Creature.hpp"
+#include "../api/ecs/Components.hpp"
 
 namespace nexa::mutation {
 
@@ -12,17 +13,27 @@ enum class MutationType {
     Rare
 };
 
+enum class StatTarget {
+    HP,
+    Attack,
+    Defense
+};
+
 struct Mutation {
     std::string name;
     MutationType type;
-    int32_t statModifier;
+    StatTarget target;
+    int32_t modifier;
 };
 
 class MutationSystem {
 public:
-    void applyMutation(Creature& creature, const Mutation& mutation) {
-        // Logic to apply mutation stat modifiers
-        creature.attack += mutation.statModifier;
+    void applyMutation(ecs::StatsComponent& stats, const Mutation& mutation) {
+        switch (mutation.target) {
+            case StatTarget::HP: stats.hp += mutation.modifier; break;
+            case StatTarget::Attack: stats.attack += mutation.modifier; break;
+            case StatTarget::Defense: stats.defense += mutation.modifier; break;
+        }
         activeMutations.push_back(mutation);
     }
 

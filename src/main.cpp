@@ -2,7 +2,7 @@
 #include "GameLoop.hpp"
 #include "AssetLoader.hpp"
 #include "../api/Creature.hpp"
-#include "Inventory.hpp"
+#include "../api/ecs/Components.hpp"
 #include "Mutation.hpp"
 #include "Combat.hpp"
 
@@ -10,17 +10,21 @@ int main() {
     std::cout << "Initializing NEXA-VYRON..." << std::endl;
 
     // Initialize systems
-    nexa::AssetLoader assets;
-    nexa::GameLoop game;
+    AssetLoader assets;
+    GameLoop game;
     nexa::mutation::MutationSystem mutations;
 
     // Test objects
     nexa::Creature player("Subject-01");
     nexa::Creature enemy("Wild-Mutant");
-    nexa::inventory::Inventory inventory;
 
     // Apply mutation to player
-    mutations.applyMutation(player, {"Hardened Skin", nexa::mutation::MutationType::Basic, 5});
+    ecs::StatsComponent playerStats{player.hp, player.attack, player.defense, {}};
+    mutations.applyMutation(playerStats, {"Hardened Skin", nexa::mutation::MutationType::Basic, nexa::mutation::StatTarget::Defense, 5});
+    // Sync mutated stats back to creature
+    player.hp = playerStats.hp;
+    player.attack = playerStats.attack;
+    player.defense = playerStats.defense;
     
     // Resolve initial combat
     nexa::combat::CombatSystem::resolveBattle(player, enemy);

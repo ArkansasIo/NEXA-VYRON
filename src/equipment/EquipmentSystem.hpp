@@ -16,13 +16,6 @@ struct Equipment {
     std::string effect;
 };
 
-struct Inventory {
-    std::vector<std::shared_ptr<Equipment>> items;
-    void addItem(const std::shared_ptr<Equipment>& item);
-    void removeItem(const std::string& name);
-    std::shared_ptr<Equipment> getItem(const std::string& name);
-};
-
 struct AlienRPGCharacter {
     std::string name;
     int hp;
@@ -30,7 +23,6 @@ struct AlienRPGCharacter {
     int defense;
     std::shared_ptr<Equipment> equippedArmor;
     std::shared_ptr<Equipment> equippedWeapon;
-    Inventory inventory;
 
     void equipArmor(const std::string& name);
     void equipWeapon(const std::string& name);

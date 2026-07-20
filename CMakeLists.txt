@@ -20,6 +20,13 @@ file(GLOB_RECURSE HEADER_FILES
 
 add_executable(NEXA_VYRON ${SRC_FILES} ${HEADER_FILES})
 
+# Test targets
+add_executable(StatusEffectsTest tests/StatusEffectsTest.cpp)
+add_executable(StatusEffectSystemTest tests/StatusEffectSystemTest.cpp src/attributes/StatusEffectSystem.cpp)
+add_executable(RaidEncounterTest tests/RaidEncounterTest.cpp src/attributes/StatusEffectSystem.cpp)
+add_executable(CombatSystemTest tests/CombatSystemTest.cpp src/combat/CombatSystem.cpp)
+add_executable(IntegrationTest tests/IntegrationTest.cpp src/combat/CombatManager.cpp src/attributes/StatusEffectSystem.cpp src/combat/CombatSystem.cpp)
+
 # ImGui and other dependencies (user must link or add as needed)
 # target_link_libraries(NEXA_VYRON imgui SDL2 ...)
 

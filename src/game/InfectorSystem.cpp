@@ -1,5 +1,7 @@
+#include "InfectorSystem.hpp"
 #include <iostream>
 #include <algorithm>
+#include <random>
 
 // Sample part lists
 std::vector<std::shared_ptr<InfectorPart>> AvailableHeads = {
@@ -19,9 +21,6 @@ std::vector<std::shared_ptr<InfectorPart>> AvailableTails = {
     std::make_shared<InfectorPart>(InfectorPart{"Club Tail", InfectorPartType::Tail, "TypeB", "Class2", "SubTypeY", 64}),
     std::make_shared<InfectorPart>(InfectorPart{"Feather Tail", InfectorPartType::Tail, "TypeC", "Class3", "SubTypeZ", 8})
 };
-
-
-#include "InfectorSystem.hpp"
 
 Infector CreateInfector(const std::string& name,
                         std::shared_ptr<InfectorPart> head,
@@ -61,3 +60,4 @@ Maze GenerateMaze(int level, unsigned int seed, int width, int height) {
     }
     return maze;
 }
+

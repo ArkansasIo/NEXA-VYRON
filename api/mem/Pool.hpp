@@ -72,11 +72,22 @@ private:
   uint16_t freeHead_ = kNull;
 
   T* ptr(uint16_t idx) {
-    return reinterpret_cast<T*>(storage_ + std::size_t(idx) * sizeof(T));
+    return reinterpret_cast<T*>(storage_ + sizeof(T) * idx);
   }
+
   const T* ptr(uint16_t idx) const {
-    return reinterpret_cast<const T*>(storage_ + std::size_t(idx) * sizeof(T));
+    return reinterpret_cast<const T*>(storage_ + sizeof(T) * idx);
   }
+
+  template<typename Func>
+  void for_each(Func&& func) {
+    for (uint16_t i = 0; i < Capacity; ++i) {
+      if (alive_[i]) {
+        func(ptr(i), Handle32{ (uint32_t(gen_[i]) << 16) | i });
+      }
+    }
+  }
+
 };
 
 } // namespace mem

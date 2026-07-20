@@ -248,15 +248,19 @@ NEXA-VYRON is an evolution-based game system featuring:
 - ImGui (for GUI)
 
 ## Building
-1. Generate build files with Ninja:
-   ```sh
-   cmake -G Ninja -B build
-   ```
-2. Build the project:
+1. **Prerequisites:**
+   - Install [Visual Studio Community](https://visualstudio.microsoft.com/vs/community/) with the "Desktop development with C++" workload (includes MSVC, CMake, and Ninja).
+2. **Generate build files:**
+   - Open the "Developer PowerShell for VS" (from the Start Menu).
+   - Navigate to the project root and run:
+     ```sh
+     cmake -G Ninja -B build
+     ```
+3. **Build the project:**
    ```sh
    cmake --build build
    ```
-3. Run the executable from the build directory.
+4. **Run:** The executable will be in the `build` directory.
 
 ## Features
 - Dual-mode evolution chart (8-bit retro and 64-bit modern)

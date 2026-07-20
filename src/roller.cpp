@@ -1,5 +1,6 @@
 // src/roller.cpp
 #include "../api/roller.hpp"
+#include <random>
 
 int Roller::roll(int min, int max) {
     static std::random_device rd;
