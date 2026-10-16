@@ -1,20 +1,13 @@
-// src/Inventory.cpp
-#include "../api/Inventory.hpp"
-#include <iostream>
+#include "Inventory.hpp"
 
-void Inventory::addItem(const std::string& name, int qty) {
-    for (auto& item : items) {
-        if (item.name == name) {
-            item.quantity += qty;
-            return;
-        }
-    }
-    items.push_back({name, qty});
+namespace nexa::inventory {
+
+void Inventory::addItem(const Item& item) {
+    items_.push_back(item);
 }
 
-void Inventory::show() const {
-    std::cout << "\n[Inventory]" << std::endl;
-    for (const auto& item : items) {
-        std::cout << item.name << " x" << item.quantity << std::endl;
-    }
+const std::vector<Item>& Inventory::getItems() const noexcept {
+    return items_;
 }
+
+} // namespace nexa::inventory
