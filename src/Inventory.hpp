@@ -1,23 +1,23 @@
 #pragma once
 
-#include <vector>
+#include <cstdint>
 #include <string>
-#include "../api/Creature.hpp"
+#include <vector>
 
 namespace nexa::inventory {
 
 struct Item {
     std::string name;
-    uint32_t flags;
+    std::uint32_t flags{0};
 };
 
 class Inventory {
 public:
-    void addItem(const Item& item) { items.push_back(item); }
-    const std::vector<Item>& getItems() const { return items; }
+    void addItem(const Item& item);
+    const std::vector<Item>& getItems() const noexcept;
 
 private:
-    std::vector<Item> items;
+    std::vector<Item> items_;
 };
 
-} // namespace nexa
+} // namespace nexa::inventory

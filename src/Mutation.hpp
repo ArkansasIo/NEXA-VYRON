@@ -1,33 +1,27 @@
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <vector>
 #include "../api/Creature.hpp"
 
 namespace nexa::mutation {
 
-enum class MutationType {
-    Basic,
-    Advanced,
-    Rare
-};
+enum class MutationType { Basic, Advanced, Rare };
 
 struct Mutation {
     std::string name;
-    MutationType type;
-    int32_t statModifier;
+    MutationType type{MutationType::Basic};
+    std::int32_t statModifier{0};
 };
 
 class MutationSystem {
 public:
-    void applyMutation(Creature& creature, const Mutation& mutation) {
-        // Logic to apply mutation stat modifiers
-        creature.attack += mutation.statModifier;
-        activeMutations.push_back(mutation);
-    }
+    void applyMutation(nexa::Creature& creature, const Mutation& mutation);
+    const std::vector<Mutation>& activeMutations() const noexcept;
 
 private:
-    std::vector<Mutation> activeMutations;
+    std::vector<Mutation> activeMutations_;
 };
 
-} // namespace nexa
+} // namespace nexa::mutation

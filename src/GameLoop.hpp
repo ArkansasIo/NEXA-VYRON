@@ -1,39 +1,24 @@
 #pragma once
 
-#include <iostream>
+#include <atomic>
 #include <chrono>
-#include <thread>
+#include <functional>
+
+namespace nexa {
 
 class GameLoop {
 public:
-    GameLoop() : running(false) {}
+    using UpdateCallback = std::function<void(double)>;
 
-    void start() {
-        running = true;
-        std::cout << "Game loop started." << std::endl;
-        
-        while (running) {
-            update();
-            render();
-            
-            // Basic frame limiting (e.g., 60 FPS)
-            std::this_thread::sleep_for(std::chrono::milliseconds(16));
-        }
-    }
-
-    void stop() {
-        running = false;
-        std::cout << "Game loop stopped." << std::endl;
-    }
+    explicit GameLoop(UpdateCallback update = {});
+    void start();
+    void runFrames(unsigned int count, double fixedDeltaSeconds = 1.0 / 60.0);
+    void stop() noexcept;
+    bool isRunning() const noexcept;
 
 private:
-    bool running;
-
-    void update() {
-        // Logic updates go here
-    }
-
-    void render() {
-        // Render calls go here
-    }
+    std::atomic_bool running_{false};
+    UpdateCallback update_;
 };
+
+} // namespace nexa

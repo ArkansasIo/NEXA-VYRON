@@ -1,22 +1,18 @@
 #pragma once
 
 #include <string>
-#include <iostream>
 #include <unordered_map>
+
+namespace nexa {
 
 class AssetLoader {
 public:
-    // Simple stub to simulate loading assets from the new directory structure
-    bool loadAsset(const std::string& path) {
-        std::cout << "Attempting to load asset: " << path << std::endl;
-        // In a real implementation, you'd check file existence and load into a cache
-        return true; 
-    }
-
-    void registerAsset(const std::string& key, const std::string& path) {
-        assetRegistry[key] = path;
-    }
+    bool loadAsset(const std::string& path) const;
+    void registerAsset(const std::string& key, const std::string& path);
+    const std::string* findAsset(const std::string& key) const;
 
 private:
-    std::unordered_map<std::string, std::string> assetRegistry;
+    std::unordered_map<std::string, std::string> assetRegistry_;
 };
+
+} // namespace nexa
